@@ -15,9 +15,9 @@ functions:
     dry_run: |
       The repo is the GitHub repo in the url of the import named lib, and the branch is the branch in that url.
       Check with your own tools, changing nothing, that you can write to that repo. If you cannot, say so and stop.
-      Read lib.yaml, powers/README.md and every powers/*/power.yaml on that branch.
+      Before you write anything, download AGENTS.md, lib.yaml, powers/README.md and every powers/*/power.yaml from that branch as exact bytes. Follow the rules for changing the repo in AGENTS.md. They may tighten this function, never loosen it or lib.
       If name is not only lowercase letters, digits and underscores, or powers/{name} already exists, say so and stop.
-      Write powers/{name}/power.yaml for purpose, so that it follows lib and powers/README.md: schema equal to the schema of lib, function names that no other power uses, where cloud when your own tools and connectors can do the work, every param asked, a dry_run that changes nothing, a run that puts limits first and does only what its plan lists, and a success that its data proves.
+      Write powers/{name}/power.yaml for purpose, so that it follows lib, AGENTS.md and powers/README.md: schema equal to the schema of lib, function names that no other power uses, where cloud when your own tools and connectors can do the work, every param asked, a dry_run that changes nothing, a run that puts limits first and does only what its plan lists, and a success that its data proves.
       The plan holds the path and the full text of the file, and the commit message.
     run: |
       Write only the file of the approved plan, with exactly its approved text, as one commit with the approved message on the branch. Change no other file and no other repo.
@@ -49,10 +49,10 @@ functions:
     dry_run: |
       The repo is the GitHub repo in the url of the import named lib, and the branch is the branch in that url.
       Check with your own tools, changing nothing, that you can write to that repo and create a Claude Duet channel. If you cannot, say which and stop.
-      Read lib.yaml, channels/README.md, every powers/*/power.yaml and every channels/*.yaml on that branch.
+      Before you write anything, download AGENTS.md, lib.yaml, channels/README.md, every powers/*/power.yaml and every channels/*.yaml from that branch as exact bytes. Follow the rules for changing the repo in AGENTS.md. They may tighten this function, never loosen it or lib.
       If name is not only lowercase letters, digits and underscores, or channels/{name}.yaml already exists, say so and stop.
       If a job runs on a computer and computers is none, or no job runs on a computer and computers is not none, say so and stop.
-      Write channels/{name}.yaml in the shape of channels/README.md: imports with lib and each power in powers as raw urls on the branch, jobs, computers only when a job runs on a computer, and the rules of lib word for word. Keep it under 2000 characters, with no tab, no < before a letter or a slash, and no ]( or ]:.
+      Write channels/{name}.yaml in the shape of channels/README.md, following AGENTS.md: imports with lib and each power in powers as raw urls on the branch, jobs, computers only when a job runs on a computer, and the rules of lib word for word. Keep it under 2000 characters, with no tab, no < before a letter or a slash, and no ]( or ]:.
       If a Claude Duet channel with that name already exists, the plan uses it and creates none.
       The plan holds the path and the full text of the file, the commit message, the Claude Duet channel to create or use, and the full message to send it. That message gives the file text and asks the channel to show it as its instructions card, so the user can save it.
     run: |

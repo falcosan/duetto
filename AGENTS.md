@@ -2,6 +2,8 @@
 
 For any AI or person who reads or changes this repo. `lib.yaml` is the spec. This file explains it and sets the rules for changing it.
 
+The creator power downloads this file from `main` before it writes a power or a channel, and follows its rules.
+
 ## Words
 
 | Word | Meaning |
