@@ -1,0 +1,68 @@
+schema: call/v13
+
+functions:
+  create_power:
+    where: cloud
+    params:
+      name:
+        type: power_name
+        ask:
+          text: the name of the new power, in lowercase letters, digits and underscores
+      purpose:
+        type: text
+        ask:
+          text: what the new power should do, and where it should do it
+    dry_run: |
+      The repo is the GitHub repo in the url of the import named lib, and the branch is the branch in that url.
+      Check with your own tools, changing nothing, that you can write to that repo. If you cannot, say so and stop.
+      Read lib.yaml, powers/README.md and every powers/*/power.yaml on that branch.
+      If name is not only lowercase letters, digits and underscores, or powers/{name} already exists, say so and stop.
+      Write powers/{name}/power.yaml for purpose, so that it follows lib and powers/README.md: schema equal to the schema of lib, function names that no other power uses, where cloud when your own tools and connectors can do the work, every param asked, a dry_run that changes nothing, a run that puts limits first and does only what its plan lists, and a success that its data proves.
+      The plan holds the path and the full text of the file, and the commit message.
+    run: |
+      Write only the file of the approved plan, with exactly its approved text, as one commit with the approved message on the branch. Change no other file and no other repo.
+      If you cannot write to the repo with your own tools, change nothing, say so and stop.
+      Commit the file, then read it back from the repo at the new commit.
+    success: file equals the approved text and commit is on the branch
+    data:
+      path: the path of the file
+      commit: the sha of the new commit, read from the repo
+      file: the file as read back from the repo at commit
+
+  create_channel:
+    where: cloud
+    params:
+      name:
+        type: channel_name
+        ask:
+          text: the name of the new channel, in lowercase letters, digits and underscores
+      powers:
+        type: list[power]
+        ask: the powers in powers/ on the branch of the import named lib
+      jobs:
+        type: list[function_name]
+        ask: the functions of the chosen powers
+      computers:
+        type: list[computer]
+        ask:
+          text: each computer a job runs on, as the name you call it and the name its operating system reports, or none when no job runs on a computer
+    dry_run: |
+      The repo is the GitHub repo in the url of the import named lib, and the branch is the branch in that url.
+      Check with your own tools, changing nothing, that you can write to that repo and create a Claude Duet channel. If you cannot, say which and stop.
+      Read lib.yaml, channels/README.md, every powers/*/power.yaml and every channels/*.yaml on that branch.
+      If name is not only lowercase letters, digits and underscores, or channels/{name}.yaml already exists, say so and stop.
+      If a job runs on a computer and computers is none, or no job runs on a computer and computers is not none, say so and stop.
+      Write channels/{name}.yaml in the shape of channels/README.md: imports with lib and each power in powers as raw urls on the branch, jobs, computers only when a job runs on a computer, and the rules of lib word for word. Keep it under 2000 characters, with no tab, no < before a letter or a slash, and no ]( or ]:.
+      If a Claude Duet channel with that name already exists, the plan uses it and creates none.
+      The plan holds the path and the full text of the file, the commit message, the Claude Duet channel to create or use, and the full message to send it. That message gives the file text and asks the channel to show it as its instructions card, so the user can save it.
+    run: |
+      Write only the file of the approved plan, with exactly its approved text, as one commit with the approved message on the branch. Change no other file and no other repo. Create no channel but the approved one, and send it only the approved message.
+      If you cannot write to the repo or create the channel with your own tools, change nothing, say which and stop.
+      Commit the file, then read it back from the repo at the new commit. Then create the Claude Duet channel, unless the plan uses one that exists, and send it the approved message.
+    success: file equals the approved text, commit is on the branch, and the channel got the approved message
+    data:
+      path: the path of the file
+      commit: the sha of the new commit, read from the repo
+      file: the file as read back from the repo at commit
+      channel: the name of the Claude Duet channel, as your tools show it
+      sent: the message sent to that channel, as your tools report it

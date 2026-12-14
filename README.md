@@ -28,6 +28,8 @@ A job goes through five steps, always in this order:
 2. Write a power, or reuse one: [powers/README.md](powers/README.md).
 3. Create a channel that runs it: [channels/README.md](channels/README.md).
 
+Or set up a channel with [channels/creator.yaml](channels/creator.yaml), and ask it to write a power or a channel for you. It shows you the full file and commits it only after your yes.
+
 The architecture and the rules for changing this repo are in [AGENTS.md](AGENTS.md).
 
 ## Changes
