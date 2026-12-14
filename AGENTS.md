@@ -43,22 +43,13 @@ channel instructions (channels/<name>.yaml)
 - When a key or a value of lib changes meaning, raise `schema` in `lib.yaml` and in every power in the same commit.
 - Never put secrets, passwords or personal data in the repo, except computer names in `channels/`.
 - Never loosen a safety rule of lib.
-- Run `python check.py` before every commit. The same check runs on every push.
+- A channel file stays under 2000 characters, with no tab, no `<` before a letter or a slash, and no `](` or `]:`, because the instructions card refuses them.
 
 ## After a change
 
 A channel keeps running the commit in its instructions. To move a channel to a new commit:
 
 1. Merge the change and copy the new commit sha.
-2. Change the sha in every url of `channels/<name>.yaml`, and run `python check.py`.
+2. Change the sha in every url of `channels/<name>.yaml`.
 3. Save that file as the channel's instructions, as [channels/README.md](channels/README.md) says.
 
-## What check.py proves
-
-- Every file is valid YAML with exactly the keys lib allows.
-- Every power has the schema of lib, and every function has the six keys, a valid `where` and params with `type` and `ask`.
-- Every channel file fits in 2000 characters and has nothing the instructions card refuses.
-- Every import url is pinned to a commit of this repo, and the file is there at that commit.
-- Every job and step names a function of the imported powers, and `computers` is there exactly when a job needs a computer.
-
-It cannot prove that a function does the right thing. That is what the plan and your yes in the channel are for.

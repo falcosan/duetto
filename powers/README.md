@@ -41,8 +41,7 @@ functions:
 1. Create `powers/<name>/power.yaml` with the shape above.
 2. Give each function a name that no other power uses.
 3. On a computer, say what to do when the operating system is not the one the function needs.
-4. Run `python check.py`.
-5. Commit, then point a channel at the new commit, as [channels/README.md](../channels/README.md) says.
+4. Commit, then point a channel at the new commit, as [channels/README.md](../channels/README.md) says.
 
 ## Examples
 

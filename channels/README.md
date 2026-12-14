@@ -28,7 +28,7 @@ rules:
 1. Ask Claude in your Duet main chat to create a channel with the name you want.
 2. Write `channels/<name>.yaml` with the shape above. Use the sha of a commit that already holds the powers.
 3. For a computer job, set up Remote Control on each computer, and get its system name: `scutil --get ComputerName` on macOS, `hostname` on Windows, `uname -n` on Linux.
-4. Run `python check.py`. It checks the 2000-character limit of instructions and the characters the instructions card refuses.
+4. Keep the file under 2000 characters, with no tab, no `<` before a letter or a slash, and no `](` or `]:`. Instructions allow 2000 characters, and the instructions card refuses those characters.
 5. Commit, and paste the file in the channel as its instructions, or send it to the channel and ask it to save it as its instructions.
 6. Ask the channel for a job by its name. It plans, waits for your yes, runs and reports.
 
