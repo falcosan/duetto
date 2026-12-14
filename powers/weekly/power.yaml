@@ -1,0 +1,20 @@
+schema: call/v11
+
+functions:
+  weekly_update:
+    where: cloud
+    params:
+      projects:
+        type: list[project]
+        ask: the user's active Linear projects
+    dry_run: |
+      For each project in projects, read from Linear its last status update and what changed in it since then, or since it started if it has none.
+      Draft the status update of each project that changed, in Spanish of Spain and at most 20 lines, with only what Linear shows, with no mention of anyone, and with its health as on track, at risk or off track. Draft nothing for a project with no changes and name it.
+      The plan holds the full text and health of every update.
+    run: |
+      Publish nothing that is not in the approved plan, and nothing for a project that is not in projects.
+      Publish each update of the approved plan to Linear as the status update of its project, with its approved text and health, then read it back from Linear.
+    success: published holds one status update in Linear for each update in the approved plan, with its approved text and health
+    data:
+      updates: for each project in projects, its update text and health, or that it had no changes
+      published: for each update in the approved plan, the status update as read back from Linear after publishing

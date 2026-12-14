@@ -1,0 +1,50 @@
+# Powers
+
+A power is a file of functions that a channel can run. Each power lives in its own folder: `powers/<name>/power.yaml`.
+
+## Shape
+
+```yaml
+schema: call/v11
+
+functions:
+  function_name:
+    where: computer
+    params:
+      param_name:
+        type: list[item]
+        ask: what to read to get the options
+    dry_run: |
+      What to read. What plan to state. It changes nothing.
+    run: |
+      Limits first. Then what to do, in plain words, with no numbered steps.
+    success: one statement that data proves true or false
+    data:
+      field: what it holds, read after the work
+```
+
+`schema` is always the schema of `lib.yaml`.
+
+## Keys
+
+| Key | Rule |
+| --- | --- |
+| `where` | `computer` when the work needs one of your computers. `cloud` when the channel can do it with its connectors. Prefer `cloud` when both work. |
+| `params` | Every param has `type` and `ask`. `type` is `item` or `list[item]`. `ask` lists the options or says what to read to get them. There are no defaults. |
+| `dry_run` | Reads and plans, and changes nothing. The plan lists every change, and any text to send or publish in full. |
+| `run` | Limits first, such as what it must never touch. Then the work. It does only what the approved plan lists. |
+| `success` | One statement that `data` alone can prove. |
+| `data` | Every field `success` needs, read after the work, never assumed. |
+
+## Write a power
+
+1. Create `powers/<name>/power.yaml` with the shape above.
+2. Give each function a name that no other power uses.
+3. On a computer, say what to do when the operating system is not the one the function needs.
+4. Run `python check.py`.
+5. Commit, then point a channel at the new commit, as [channels/README.md](../channels/README.md) says.
+
+## Examples
+
+- [optimize](optimize/power.yaml): `where: computer`. Cleans the apps that run in the background on macOS, keeping the ones you choose.
+- [weekly](weekly/power.yaml): `where: cloud`. Drafts the weekly status update of your Linear projects and publishes only what you approve.
