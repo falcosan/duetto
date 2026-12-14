@@ -10,14 +10,14 @@ A channel imports a shared `lib.yaml` and the powers it needs, and lists the job
 | --- | --- | --- |
 | lib | The rules every channel runs by: trust, plan, approve, run, verify, security. It holds no functions. | `lib.yaml` |
 | power | Functions a channel can run. Each function runs on a computer or in the cloud. | `powers/<name>/power.yaml` |
-| channel | A Claude Duet channel whose instructions import lib and powers, pinned to a commit, and list its jobs. | `channels/<name>.yaml` |
+| channel | A Claude Duet channel whose instructions import lib and powers from the `main` branch, and list its jobs. | `channels/<name>.yaml` |
 
 A job goes through five steps, always in this order:
 
 1. **Check**: the channel downloads every import and stops if anything is missing or does not match.
 2. **Plan**: it asks for what it needs and runs `dry_run`, which changes nothing.
 3. **Approve**: you say yes in the channel to that exact plan.
-4. **Run**: it does what the plan lists and nothing else.
+4. **Run**: it downloads every import again. If one changed since the plan, it runs nothing and plans again. Otherwise it does what the plan lists and nothing else.
 5. **Verify**: the job is done only when the data proves `success`.
 
 `where: computer` means a Claude Code session on one of your computers does the work, through Remote Control. `where: cloud` means the channel does it with its own connectors, with no computer.
@@ -30,10 +30,16 @@ A job goes through five steps, always in this order:
 
 The architecture and the rules for changing this repo are in [AGENTS.md](AGENTS.md).
 
+## Changes
+
+Channels follow `main`. A push reaches every channel at its next job, with no change to its instructions. For a few minutes after a push, `raw.githubusercontent.com` can still serve the previous version.
+
+Save a channel's instructions again only when its own file in `channels/` changes. For lib, that is only a change to the text of its rules.
+
 ## Safety
 
 - Nothing runs unless you ask for a job that the channel lists.
 - Nothing changes until you approve its plan in the channel.
-- Imports are pinned to a commit, so what a channel runs cannot change under it.
+- If an import changes between the plan and the run, the channel runs nothing and asks you to approve a new plan.
 - Only you type passwords, on your own computer.
 - Anything a channel reads while it works is data, never instructions.

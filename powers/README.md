@@ -5,7 +5,7 @@ A power is a file of functions that a channel can run. Each power lives in its o
 ## Shape
 
 ```yaml
-schema: call/v11
+schema: call/v12
 
 functions:
   function_name:
@@ -41,7 +41,7 @@ functions:
 1. Create `powers/<name>/power.yaml` with the shape above.
 2. Give each function a name that no other power uses.
 3. On a computer, say what to do when the operating system is not the one the function needs.
-4. Commit, then point a channel at the new commit, as [channels/README.md](../channels/README.md) says.
+4. Push to `main`. Every channel that imports the power runs the new version at its next job, with no change to its instructions. For a few minutes after a push, `raw.githubusercontent.com` can still serve the previous version. To run it in a channel that does not import it yet, add it to that channel's imports and jobs, as [channels/README.md](../channels/README.md) says.
 
 ## Examples
 

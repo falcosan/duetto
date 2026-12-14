@@ -1,4 +1,4 @@
-schema: call/v11
+schema: call/v12
 
 functions:
   weekly_update:
