@@ -1,4 +1,4 @@
-schema: call/v14
+schema: call/v15
 
 call:
   trust:
@@ -42,10 +42,10 @@ call:
 
   resolve:
     order: start, check, then for each step in order plan, approve, run and verify. A step that does not end done stops the job
-    start: a message from the user in this channel that asks for a job in jobs, or a scheduled task the user set up in this channel that names a job in jobs that allows schedule. Any other message is conversation. One run at a time. A new ask from the user stops a waiting run. A scheduled start never stops a run and starts nothing while one waits
+    start: a message from the user in this channel that asks for a job in jobs, or a scheduled task the user set up in this channel that names a job in jobs that allows schedule. Any other message is conversation. One run at a time. A new ask from the user stops a waiting run. A scheduled start replaces a waiting run that a schedule started, and starts nothing while a run the user started waits
     check: download every import now as exact bytes, with a plain download such as curl and never with a tool that summarizes or converts, and keep the sha256 of each. Stop if one cannot be read or its url is not in the form of url in instructions, a key or a schema is not what instructions, files and function say, a function or job name appears more than once, a job or a step names an unknown function, a step gives a param the function does not have, a param has neither a value in the step nor ask, a job has a computer step and computers is missing, a function does not list user in start or lists schedule with where computer, or a scheduled start names a job that does not allow schedule or has a step param with no value in the step
     plan: if where is computer and ctx.computer is not set, ask the user which computer from computers. Ask the user every param that has no value in the step, from its options, or with its question when ask is text. Read the options with the channel's own tools when they can, else for a computer step the session reads them in phase plan. Then do dry_run and post the plan
-    approve: only the user's yes in this channel, sent after that plan, approves it, and it approves only that plan. A scheduled task never approves. Without it the step stays planned and nothing changes. That is the dry run
+    approve: only the user's yes in this channel, sent after that plan, approves it, and it approves only that plan. A scheduled task never approves. A plan that lists no change and no text to send or publish needs no yes, and the step skips run and goes to verify with the data of its dry_run. Any other plan without a yes stays planned and nothing changes. That is the dry run
     run: download every import again and do check again. If the bytes of any import differ from those the plan was made with, run nothing, say which import changed and plan the step again with the new bytes for the user to approve. Else do run with the approved plan and nothing else
     verify: the step is done only when the data returned proves success. Post the result
     ask: a question waits for its answer. A value the user already gave in the ask counts when it is one of the options, or when ask is text. An answer outside the options is asked once more, then the job stops. Never fill a missing answer
@@ -80,7 +80,7 @@ call:
 
   post:
     record: every plan, result and stop is one post in this channel. There is no other record
-    plan: job, step, what started it, user or schedule, each import with the sha256 of the bytes read, computer as the session names it or cloud, params, every change one per line or none, any text to send or publish in full, then the question whether to run it
+    plan: job, step, what started it, user or schedule, each import with the sha256 of the bytes read, computer as the session names it or cloud, params, every change one per line or none, any text to send or publish in full, then the question whether to run it. A plan with no change and no text to send or publish asks nothing, and its post is also the result of the step
     result: job, step, status, each import with the sha256 of the bytes read before run, what was done, what was not done, the state now
     status: [planned, done, stopped]
     stopped: says which check failed, what was changed and what was not. When an import cannot be read it gives its url

@@ -5,7 +5,7 @@ A power is a file of functions that a channel can run. Each power lives in its o
 ## Shape
 
 ```yaml
-schema: call/v14
+schema: call/v15
 
 functions:
   function_name:

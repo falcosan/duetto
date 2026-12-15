@@ -16,7 +16,7 @@ A job goes through five steps, always in this order:
 
 1. **Check**: the channel downloads every import and stops if anything is missing or does not match.
 2. **Plan**: it asks for what it needs and runs `dry_run`, which changes nothing.
-3. **Approve**: you say yes in the channel to that exact plan.
+3. **Approve**: you say yes in the channel to that exact plan. A plan that changes nothing and sends nothing needs no yes, and is the result.
 4. **Run**: it downloads every import again. If one changed since the plan, it runs nothing and plans again. Otherwise it does what the plan lists and nothing else.
 5. **Verify**: the job is done only when the data proves `success`.
 

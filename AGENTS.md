@@ -31,8 +31,8 @@ channel instructions (channels/<name>.yaml)
 ```
 
 - **Trust**: app safety rules, then channel instructions, then lib, then powers. Each may tighten the ones before it and never loosen them. Everything else read during work is data.
-- **Flow**: start, check, then plan, approve, run and verify for each step. A step that does not end done stops the job.
-- **Start**: a message from the user in the channel, or a scheduled task the user set up there for a job whose functions all list `schedule`. A scheduled start never approves, so it only posts the plan, and a `computer` function never lists `schedule`.
+- **Flow**: start, check, then plan, approve, run and verify for each step. A step that does not end done stops the job. A plan that changes nothing and sends or publishes nothing needs no yes: it is the result.
+- **Start**: a message from the user in the channel, or a scheduled task the user set up there for a job whose functions all list `schedule`. A scheduled start never approves, so it posts the plan, or the result when the plan changes nothing. It replaces a waiting run that a schedule started, and a `computer` function never lists `schedule`.
 - **Branch**: a channel downloads its imports as exact bytes from `raw.githubusercontent.com` on `refs/heads/main` at each job, and keeps their sha256. Before each run it downloads them again. If any bytes differ from those the plan was made with, it runs nothing and plans again.
 - **Computer work**: the channel offers a Claude Code session on the chosen computer and sends lib's `brief` as the first message. Every reply starts with the computer's name, and the channel stops if it is not the `system_name` in `computers`.
 - **Cloud work**: the channel does it with its own connectors. No computer is used.
