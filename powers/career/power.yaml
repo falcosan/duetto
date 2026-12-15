@@ -1,0 +1,97 @@
+schema: call/v15
+
+functions:
+  learn_profile:
+    where: cloud
+    start: [user]
+    params:
+      sources:
+        type: list[source]
+        ask: the connectors and files this channel can reach that may show the user's work, such as mail, drive, docs, GitHub, Linear, an uploaded CV or a LinkedIn export
+      criteria:
+        type: text
+        ask:
+          text: the jobs to look for, in your own words, such as roles, seniority, countries or remote, contract, salary floor, languages, companies or sectors to skip, and how many offers a day
+    dry_run: |
+      Read only the sources in sources, and only what they show about the user's own work. Leave out other people's private details.
+      Read the profile Doc whose link this channel keeps in its memory, if there is one.
+      Draft the profile: roles with dates, achievements, skills, education, languages and public links, each with the source it comes from. Mark every item that a source does not state outright as inferred, for the user to confirm. Invent nothing.
+      Take the search criteria only from criteria: roles, seniority, countries or remote, contract, salary floor, languages, companies or sectors to skip, and offers per day. If criteria says to keep the current criteria, take them from the profile Doc. If no offers per day is given, ask the user.
+      Never put in the profile age, date of birth, health, family, nationality, immigration status, ethnicity, religion or any ID number, even when a source shows it.
+      The plan holds the full text of the profile, what changes from the profile Doc when there is one, and whether it creates a new Claude Doc named Career profile or changes the one this channel keeps.
+    run: |
+      Write nothing but the approved profile text, and only to the profile Doc of the approved plan. Change no source.
+      Create the Claude Doc named Career profile with the approved text, or replace the text of the profile Doc this channel keeps with it, as the plan says. Keep the Doc's link in this channel's memory, and nothing else from the profile. Then read the Doc back.
+    success: profile equals the approved text
+    data:
+      doc: the link of the profile Doc
+      profile: the text of the profile Doc, read back after the work
+
+  update_cv:
+    where: cloud
+    start: [user]
+    params:
+      cv:
+        type: document
+        ask: the documents this channel can open and edit that may be the user's CV, and a new Claude Doc
+    dry_run: |
+      Read the profile Doc whose link this channel keeps in its memory. If there is none, say that learn_profile comes first and stop.
+      If cv is a document this channel cannot edit in place with its own tools, say so and stop.
+      Read cv, and read the sources that the profile lists for what they show since cv last changed.
+      Plan the exact changes to cv, each line with the source it comes from, in the CV conventions of the countries in the profile's criteria. Add only what the profile or a source shows. Never inflate a title, a date, a figure or a skill.
+      Name every item that may be confidential to an employer or a client, such as unreleased work, internal names or internal figures, and leave it out unless the user approves that item by name.
+      The plan holds every change, one per line, or the full text when cv is a new Claude Doc.
+    run: |
+      Change nothing but the approved changes, and no document but cv. Add no item that the plan left out.
+      Make the approved changes in cv, or create the Claude Doc with the approved text when cv is new. Then read cv back.
+    success: the difference between before and after is exactly the approved changes
+    data:
+      cv: the link of the CV document
+      before: the text of cv before the work, or none when cv is new
+      after: the text of cv, read back after the work
+
+  fill_application:
+    where: cloud
+    start: [user]
+    params:
+      offer:
+        type: url
+        ask:
+          text: the link of the job offer
+      cv:
+        type: document
+        ask: the documents this channel can open that may be the user's CV
+    dry_run: |
+      Read the profile Doc whose link this channel keeps in its memory. If there is none, say that learn_profile comes first and stop.
+      Open offer on its own page in this channel's own browser, and the application form it leads to, changing nothing. If the offer asks for money, card details or an ID number up front, say so and stop. If the form needs an account or a sign-in, say so in the plan: the user creates the account and signs in.
+      Plan the fit, the gaps and the deal-breakers of the offer against the profile's criteria. Plan every field of the form with the value you would enter, taken only from the profile or cv. Ask the user for any field that the profile and cv cannot answer, and use only their answer. Never guess a value.
+      Leave to the user, unfilled, every field about diversity, disability, health, criminal record, right to work, age or date of birth, and every terms, consent or attestation box.
+      The plan holds the fit, every field with its value or as left to the user, the CV file to attach with the version of cv it comes from, and any cover letter in full.
+    run: |
+      Never create an account, type a password, tick a terms, consent or attestation box, fill a field that the plan leaves to the user, or submit the form. Enter nothing but the approved values and attach nothing but the approved CV file.
+      In this channel's own browser, fill the form of the approved plan with the approved values, attach the approved CV file and read every field back. Then stop before submit and ask the user to take control to check and send.
+    success: fields equal the approved values and submitted is false
+    data:
+      page: the address of the form, as the browser shows it
+      fields: every field of the form with its value, read back from the form after filling
+      attached: the file attached, as the form shows it
+      submitted: whether the form was submitted, read from the page
+
+  find_jobs:
+    where: cloud
+    start: [user, schedule]
+    params: {}
+    dry_run: |
+      Read the profile Doc whose link this channel keeps in its memory. If there is none, say that learn_profile comes first and stop. Its criteria and its offers per day are the only filters.
+      Search public pages that need no sign-in, such as job boards and company career pages, for offers that fit the criteria, and open each offer on its own page.
+      Read this channel's earlier posts for the links of offers already shown.
+      Skip every offer that is expired, a duplicate, already shown, or scam-like, such as one that asks for money, card details or an ID number up front.
+      The plan lists at most the offers per day, best fit first, each with its title, company, place or remote, salary when the page shows it, date posted, fit in one line and the link of its own page. It changes nothing and sends nothing, so the plan is the result.
+    run: |
+      Change nothing, send nothing and publish nothing. Do nothing beyond the plan.
+    success: offers holds at most count offers, each with the time its own page was read, and none whose link is in shown_before
+    data:
+      count: the offers per day in the profile
+      shown_before: the links of offers in this channel's earlier posts
+      offers: each offer of the plan with its title, company, place or remote, salary or none, date posted, fit, link and the time its own page was read
+      skipped: each skipped offer with its link and the reason
