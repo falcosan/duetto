@@ -41,6 +41,5 @@ Save the instructions again only when the channel's own file changes: its import
 
 ## Examples
 
-- [optimize.yaml](optimize.yaml): one computer job, with two computers.
 - [weekly.yaml](weekly.yaml): one cloud job, with no computer.
 - [creator.yaml](creator.yaml): two cloud jobs that write a new power or a new channel for you.

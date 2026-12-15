@@ -47,6 +47,5 @@ functions:
 
 ## Examples
 
-- [optimize](optimize/power.yaml): `where: computer`. Cleans the apps that run in the background on macOS, keeping the ones you choose.
 - [weekly](weekly/power.yaml): `where: cloud`. Drafts the weekly status update of your Linear projects and publishes only what you approve.
 - [creator](creator/power.yaml): `where: cloud`. Writes a new power or a new channel in this repo, shows you the full file, and commits it only after your yes. For a channel it also creates the Claude Duet channel and sends it the file for its instructions card.
