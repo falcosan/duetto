@@ -40,7 +40,7 @@ Save a channel's instructions again only when its own file in `channels/` change
 
 ## Safety
 
-- Nothing runs unless you ask for a job that the channel lists.
+- Nothing runs unless you ask for a job that the channel lists, or a scheduled task you set up starts one whose functions list `schedule`. A scheduled start only posts the plan.
 - Nothing changes until you approve its plan in the channel.
 - If an import changes between the plan and the run, the channel runs nothing and asks you to approve a new plan.
 - Only you type passwords, on your own computer.

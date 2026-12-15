@@ -1,8 +1,9 @@
-schema: call/v13
+schema: call/v14
 
 functions:
   create_power:
     where: cloud
+    start: [user]
     params:
       name:
         type: power_name
@@ -17,7 +18,7 @@ functions:
       Check with your own tools, changing nothing, that you can write to that repo. If you cannot, say so and stop.
       Before you write anything, download AGENTS.md, lib.yaml, powers/README.md and every powers/*/power.yaml from that branch as exact bytes. Follow the rules for changing the repo in AGENTS.md. They may tighten this function, never loosen it or lib.
       If name is not only lowercase letters, digits and underscores, or powers/{name} already exists, say so and stop.
-      Write powers/{name}/power.yaml for purpose, so that it follows lib, AGENTS.md and powers/README.md: schema equal to the schema of lib, function names that no other power uses, where cloud when your own tools and connectors can do the work, every param asked, a dry_run that changes nothing, a run that puts limits first and does only what its plan lists, and a success that its data proves.
+      Write powers/{name}/power.yaml for purpose, so that it follows lib, AGENTS.md and powers/README.md: schema equal to the schema of lib, function names that no other power uses, where cloud when your own tools and connectors can do the work, start [user], or [user, schedule] only when purpose asks the function to run on a schedule and where is cloud, every param asked, a dry_run that changes nothing, a run that puts limits first and does only what its plan lists, and a success that its data proves.
       The plan holds the path and the full text of the file, and the commit message.
     run: |
       Write only the file of the approved plan, with exactly its approved text, as one commit with the approved message on the branch. Change no other file and no other repo.
@@ -31,6 +32,7 @@ functions:
 
   create_channel:
     where: cloud
+    start: [user]
     params:
       name:
         type: channel_name

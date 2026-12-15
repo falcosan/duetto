@@ -31,6 +31,7 @@ rules:
 4. Keep the file under 2000 characters, with no tab, no `<` before a letter or a slash, and no `](` or `]:`. Instructions allow 2000 characters, and the instructions card refuses those characters.
 5. Push it to `main`, and paste the file in the channel as its instructions, or send it to the channel and ask it to save it as its instructions.
 6. Ask the channel for a job by its name. It plans, waits for your yes, runs and reports.
+7. For a job whose functions list `schedule` in `start`, you can ask the channel to set a scheduled task for it at the time you want. The task only posts the plan, and nothing changes without your yes.
 
 ## After a change
 

@@ -1,8 +1,9 @@
-schema: call/v13
+schema: call/v14
 
 functions:
   weekly_update:
     where: cloud
+    start: [user]
     params:
       projects:
         type: list[project]

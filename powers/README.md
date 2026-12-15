@@ -5,11 +5,12 @@ A power is a file of functions that a channel can run. Each power lives in its o
 ## Shape
 
 ```yaml
-schema: call/v13
+schema: call/v14
 
 functions:
   function_name:
     where: computer
+    start: [user]
     params:
       param_name:
         type: list[item]
@@ -30,6 +31,7 @@ functions:
 | Key | Rule |
 | --- | --- |
 | `where` | `computer` when the work needs one of your computers. `cloud` when the channel can do it with its connectors. Prefer `cloud` when both work. |
+| `start` | What may start a job with this function. `user`, a message from you in the channel, is always listed. Add `schedule` only for a `cloud` function that should also start from a scheduled task you set up in the channel. A scheduled start only plans: nothing changes without your yes. |
 | `params` | Every param has `type` and `ask`. `type` is `item` or `list[item]`. `ask` lists the options or says what to read to get them. When you write the value in your own words, such as a name or a description, `ask` is a map of `text` to the question. There are no defaults. |
 | `dry_run` | Reads and plans, and changes nothing. The plan lists every change, and any text to send or publish in full. |
 | `run` | Limits first, such as what it must never touch. Then the work. It does only what the approved plan lists. |

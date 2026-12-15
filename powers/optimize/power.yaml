@@ -1,8 +1,9 @@
-schema: call/v13
+schema: call/v14
 
 functions:
   optimize:
     where: computer
+    start: [user]
     params:
       keep:
         type: list[app_name]
